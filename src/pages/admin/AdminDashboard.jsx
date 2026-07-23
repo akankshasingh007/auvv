@@ -1,0 +1,45 @@
+import { useState } from "react";
+import { Users, Calendar, FolderKanban, Ship, Megaphone, FileText, UserPlus } from "lucide-react";
+import DashboardShell from "../../components/dashboard/DashboardShell";
+import MembersManager from "../../components/dashboard/MembersManager";
+import CollectionManager from "../../components/dashboard/CollectionManager";
+import MarkdownEditor from "../../components/dashboard/MarkdownEditor";
+import RecruitmentsManager from "../../components/dashboard/RecruitmentsManager";
+import {
+  eventsConfig,
+  projectsConfig,
+  vehiclesConfig,
+  announcementsConfig,
+} from "../../components/dashboard/configs";
+
+const TABS = [
+  { id: "members", label: "Members", icon: <Users size={14} /> },
+  { id: "events", label: "Events", icon: <Calendar size={14} /> },
+  { id: "projects", label: "Projects", icon: <FolderKanban size={14} /> },
+  { id: "vehicles", label: "Vehicles", icon: <Ship size={14} /> },
+  { id: "announcements", label: "Announcements", icon: <Megaphone size={14} /> },
+  { id: "recruitments", label: "Recruitments", icon: <UserPlus size={14} /> },
+  { id: "info", label: "info.md", icon: <FileText size={14} /> },
+];
+
+export default function AdminDashboard() {
+  const [tab, setTab] = useState("members");
+
+  return (
+    <DashboardShell
+      title="Admin Console"
+      subtitle="Management Panel"
+      tabs={TABS}
+      activeTab={tab}
+      onTab={setTab}
+    >
+      {tab === "members" && <MembersManager />}
+      {tab === "events" && <CollectionManager config={eventsConfig} />}
+      {tab === "projects" && <CollectionManager config={projectsConfig} />}
+      {tab === "vehicles" && <CollectionManager config={vehiclesConfig} />}
+      {tab === "announcements" && <CollectionManager config={announcementsConfig} />}
+      {tab === "recruitments" && <RecruitmentsManager />}
+      {tab === "info" && <MarkdownEditor />}
+    </DashboardShell>
+  );
+}
